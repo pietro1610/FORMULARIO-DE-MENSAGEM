@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Contato</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 2px solid #007bff;
+            border-color: #007bff;
+        }
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        input[type="checkbox"] {
+            width: auto;
+            margin-right: 10px;
+            margin-bottom: 0;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        button:hover:not(:disabled) {
+            background-color: #0056b3;
+        }
+        #thanksMessage {
+            display: none;
+            padding: 20px;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 4px;
+            color: #155724;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        input:invalid,
+        select:invalid,
+        textarea:invalid {
+            border-color: #dc3545;
+        }
+        input:invalid + .error-message,
+        select:invalid + .error-message,
+        textarea:invalid + .error-message {
+            display: block;
+        }
+        .message-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            display: none;
+        }
+        .message-box h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        .message-box p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        .message-box button {
+            width: auto;
+            padding: 10px 20px;
+            margin: 0 5px;
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            .message-box {
+                width: 85%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Formulário de Contato</h1>
+        <form id="contactForm">
+            <label for="name">Nome:</label>
+            <input type="text" id="name" name="name" required>
+            <span class="error-message">Por favor, preencha o nome.</span>
+
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required>
+            <span class="error-message">Por favor, insira um e-mail válido.</span>
+
+            <label for="subject">Assunto:</label>
+            <select id="subject" name="subject" required>
+                <option value="">Selecione uma opção</option>
+                <option value="suporte">Suporte</option>
+                <option value="sugestao">Sugestão</option>
+                <option value="outro">Outro</option>
+            </select>
+            <span class="error-message">Por favor, selecione um assunto.</span>
+
+            <label for="message">Mensagem:</label>
+            <textarea id="message" name="message" required></textarea>
+            <span class="error-message">Por favor, escreva uma mensagem.</span>
+
+            <div class="checkbox-container">
+                <input type="checkbox" id="confirm" name="confirm" required>
+                <label for="confirm">Confirmo que li e aceito os termos de uso.</label>
+            </div>
+
+            <button type="submit" id="submitBtn" disabled>Enviar</button>
+        </form>
+        <div id="thanksMessage" role="status" aria-live="polite">
+            <p>Obrigado pelo seu contato! Sua mensagem foi enviada com sucesso. Entraremos em contato em breve.</p>
+        </div>
+    </div>
+
+    <!-- Caixa de mensagem de confirmação -->
+    <div class="overlay" id="overlay"></div>
+    <div class="message-box" id="confirmationBox">
+        <h2>Confirmar Envio</h2>
+        <p>Tem certeza que deseja enviar o formulário?</p>
+        <button id="confirmSend">Sim, Enviar</button>
+        <button id="cancelSend" style="background-color: #6c757d;">Cancelar</button>
+    </div>
+
+    <script>
+        const form = document.getElementById('contactForm');
+        const checkbox = document.getElementById('confirm');
+        const submitBtn = document.getElementById('submitBtn');
+        const thanksMessage = document.getElementById('thanksMessage');
+        const confirmationBox = document.getElementById('confirmationBox');
+        const overlay = document.getElementById('overlay');
+        const confirmSendBtn = document.getElementById('confirmSend');
+        const cancelSendBtn = document.getElementById('cancelSend');
+
+        // Habilitar/desabilitar botão baseado no checkbox
+        checkbox.addEventListener('change', function() {
+            submitBtn.disabled = !this.checked;
+        });
+
+        // Interceptar envio do formulário
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Previne recarregamento da página
+
+            // Verificação nativa de validação (required e type)
+            if (form.checkValidity()) {
+                // Mostra caixa de confirmação
+                confirmationBox.style.display = 'block';
+                overlay.style.display = 'block';
+            } else {
+                // Mostra erros de validação (nativa já cuida do visual)
+                form.reportValidity();
+            }
+        });
+
+        // Confirmar envio
+        confirmSendBtn.addEventListener('click', function() {
+            // Simula envio (em produção, aqui enviaria para servidor)
+            form.reset(); // Limpa o formulário
+            submitBtn.disabled = true; // Desabilita botão novamente
+            checkbox.checked = false;
+
+            // Esconde caixa de confirmação
+            confirmationBox.style.display = 'none';
+            overlay.style.display = 'none';
+
+            // Mostra mensagem de agradecimento
+            thanksMessage.style.display = 'block';
+            thanksMessage.focus(); // Para acessibilidade, foca na mensagem
+        });
+
+        // Cancelar envio
+        cancelSendBtn.addEventListener('click', function() {
+            confirmationBox.style.display = 'none';
+            overlay.style.display = 'none';
+        });
+
+        // Fechar caixa clicando no overlay
+        overlay.addEventListener('click', function() {
+            confirmationBox.style.display = 'none';
+            overlay.style.display = 'none';
+        });
+
+        // Inicialmente, botão desabilitado
+        submitBtn.disabled = true;
+    </script>
+</body>
+</html>
